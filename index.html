@@ -151,7 +151,7 @@
     .card-face h3 { margin: 8px 0; font-size: 18px; line-height: 1.45; }
     .card-face p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
-    /* Inline Apple Pencil Canvas beneath Question */
+    /* Inline Apple Pencil Canvas beneath Question (Scrollable Long Essay) */
     .answer-box {
       max-width: 740px; margin: 14px auto 0;
       background: var(--surface); border: 1px solid var(--border);
@@ -170,16 +170,6 @@
       flex-direction: column;
       padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
     }
-    .answer-box.fullscreen-pencil .canvas-wrap {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-    .answer-box.fullscreen-pencil #inlinePencilCanvas {
-      flex: 1;
-      width: 100%;
-      height: 100%;
-    }
     .canvas-toolbar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
       padding: 8px 10px; background: var(--surface-2); border-radius: 14px; margin-bottom: 10px;
@@ -190,8 +180,15 @@
     }
     .color-dot.active { outline: 2px solid var(--primary); outline-offset: 2px; }
     .canvas-wrap {
-      position: relative; width: 100%; border: 2px solid var(--border);
-      border-radius: 16px; overflow: hidden; background: #FFFDF9;
+      position: relative;
+      width: 100%;
+      max-height: 68dvh;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      background: #FFFDF9;
       background-image: linear-gradient(to bottom, transparent 31px, #E9E4F5 32px);
       background-size: 100% 32px;
       touch-action: none;
@@ -200,11 +197,26 @@
       -webkit-touch-callout: none;
     }
     #inlinePencilCanvas {
-      display: block; width: 100%; height: 290px; cursor: crosshair;
+      display: block;
+      width: 100%;
+      height: 1800px;
+      min-height: 1800px;
+      cursor: crosshair;
       touch-action: none;
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
+    }
+    .answer-box.fullscreen-pencil .canvas-wrap {
+      flex: 1;
+      max-height: none;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+    .answer-box.fullscreen-pencil #inlinePencilCanvas {
+      width: 100%;
+      height: 2400px;
+      min-height: 2400px;
     }
 
     .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
@@ -355,7 +367,7 @@
 
       <div class="answer-box" id="pencilAnswerBox">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <div style="font-weight:700;font-size:14px;">✍️ Viết tay trả lời bằng Apple Pencil</div>
+          <div style="font-weight:700;font-size:14px;">✍️ Viết tay trả lời (cuộn dài 1800px / 2400px)</div>
           <div style="display:flex;gap:6px;">
             <button class="btn btn-sm btn-soft" onclick="saveAnswerDrawing()">Lưu bài viết</button>
             <button class="btn btn-sm btn-outline" onclick="downloadAnswerPNG()">Tải PNG</button>
@@ -370,14 +382,15 @@
           <button class="btn btn-sm btn-soft" id="toolPen" onclick="setTool('pen')">Bút</button>
           <button class="btn btn-sm btn-outline" id="toolHighlighter" onclick="setTool('highlighter')">Dạ quang</button>
           <button class="btn btn-sm btn-outline" id="toolEraser" onclick="setTool('eraser')">Tẩy</button>
-          <input type="range" id="penSize" min="1" max="16" value="3" style="width:76px;padding:0;" />
+          <input type="range" id="penSize" min="1" max="16" value="3" style="width:74px;padding:0;" />
           <button class="btn btn-sm btn-outline" onclick="undoStroke()">Hoàn tác</button>
           <button class="btn btn-sm btn-outline" onclick="clearCanvas()">Xóa bảng</button>
+          <button class="btn btn-sm btn-outline" onclick="scrollCanvasTop()">↑ Lên đầu</button>
           <button class="btn btn-sm btn-soft" id="btnPencilOnly" onclick="togglePencilOnly()">Chỉ Pencil: BẬT</button>
           <button class="btn btn-sm btn-outline" id="btnFullscreenPencil" onclick="toggleFullscreenPencil()">Phóng to</button>
         </div>
 
-        <div class="canvas-wrap">
+        <div class="canvas-wrap" id="canvasWrap">
           <canvas id="inlinePencilCanvas"></canvas>
         </div>
       </div>
@@ -861,8 +874,9 @@
       showToast(remembered ? 'Đã đánh dấu thuộc!' : 'Đã đánh dấu cần ôn lại.');
     }
 
-    // ======== APPLE PENCIL CANVAS (CHỈ PENCIL + CHẶN CUỘN + TOÀN MÀN HÌNH) ========
+    // ======== APPLE PENCIL CANVAS (CHỈ PENCIL + CHẶN CUỘN + TOÀN MÀN HÌNH + CUỘN DÀI) ========
     const canvas = document.getElementById('inlinePencilCanvas');
+    const canvasWrap = document.getElementById('canvasWrap');
     const ctx = canvas.getContext('2d');
     let drawing = false;
     let pencilOnly = true;
@@ -871,9 +885,12 @@
     let strokes = [];
     let currentStroke = null;
 
-    // Chặn Safari iPad tự cuộn trang khi tì lòng bàn tay lên bảng
     canvas.addEventListener('touchstart', e => { e.preventDefault(); }, { passive: false });
     canvas.addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
+
+    function scrollCanvasTop() {
+      if (canvasWrap) canvasWrap.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
     function togglePencilOnly() {
       pencilOnly = !pencilOnly;
