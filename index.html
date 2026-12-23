@@ -10,9 +10,9 @@
   <title>MedAHA — Học thuộc Y khoa</title>
   <style>
     :root {
-      --bg: #F6F5FB;
+      --bg: #F5F3FA;
       --surface: #FFFFFF;
-      --surface-2: #F1EEFA;
+      --surface-2: #F3EFFE;
       --primary: #6D28D9;
       --primary-2: #7C3AED;
       --primary-soft: #EDE9FE;
@@ -20,21 +20,20 @@
       --muted: #64748B;
       --border: #E5E7EB;
       --success: #10B981;
-      --warning: #F59E0B;
       --danger: #EF4444;
-      --shadow: 0 8px 24px rgba(109, 40, 217, 0.08);
+      --shadow: 0 6px 20px rgba(109, 40, 217, 0.06);
       --radius: 18px;
     }
     [data-theme="dark"] {
-      --bg: #0F0D1A;
-      --surface: #1A162B;
-      --surface-2: #241F3B;
+      --bg: #0E0B18;
+      --surface: #181428;
+      --surface-2: #221C38;
       --primary: #8B5CF6;
       --primary-2: #A78BFA;
-      --primary-soft: #2E2550;
+      --primary-soft: #2D234E;
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --border: #2D2847;
+      --border: #2C2645;
       --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -42,64 +41,70 @@
       margin: 0; padding: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg); color: var(--text);
-      height: 100%; overflow-x: hidden;
+      min-height: 100%; overflow-x: hidden;
     }
     .app-shell {
-      max-width: 960px; margin: 0 auto; min-height: 100vh;
-      display: flex; flex-direction: column; background: var(--bg);
-      position: relative; padding-bottom: 84px;
+      max-width: 1040px; margin: 0 auto; min-height: 100vh;
+      display: flex; flex-direction: column; padding-bottom: 90px;
     }
-    /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; padding-top: max(14px, env(safe-area-inset-top));
-      background: rgba(255,255,255,0.86); backdrop-filter: blur(12px);
+      padding: 12px 18px; padding-top: max(12px, env(safe-area-inset-top));
+      background: rgba(255,255,255,0.88); backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
     }
-    [data-theme="dark"] .topbar { background: rgba(26,22,43,0.88); }
+    [data-theme="dark"] .topbar { background: rgba(24,20,40,0.9); }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; color: var(--primary); }
     .brand-badge {
-      width: 34px; height: 34px; border-radius: 10px;
+      width: 34px; height: 34px; border-radius: 11px;
       background: linear-gradient(135deg, var(--primary), var(--primary-2));
       color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 14px;
     }
     .icon-btn {
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
-      cursor: pointer; transition: 0.15s;
+      cursor: pointer; transition: 0.15s; font-size: 15px;
     }
     .icon-btn:active { transform: scale(0.95); }
 
-    /* Views */
-    .view { display: none; padding: 16px; animation: fadeIn 0.2s ease; }
+    .view { display: none; padding: 18px; animation: fadeIn 0.18s ease; }
     .view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
+    .hero-banner {
+      background: linear-gradient(135deg, #5B21B6, #7C3AED 60%, #9333EA);
+      color: #fff; border-radius: 22px; padding: 20px; margin-bottom: 16px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+      box-shadow: 0 12px 28px rgba(109, 40, 217, 0.2);
+    }
     .card {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
       margin-bottom: 14px;
     }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (min-width: 700px) {
+      .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    }
     .stat-mini {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px; text-align: center;
+      border-radius: 16px; padding: 14px 12px; text-align: center; box-shadow: var(--shadow);
     }
-    .stat-mini .val { font-size: 20px; font-weight: 800; color: var(--primary); }
-    .stat-mini .lbl { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .stat-mini .val { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+    .stat-mini .lbl { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 500; }
 
     .section-title {
       display: flex; align-items: center; justify-content: space-between;
-      margin: 14px 0 10px; font-size: 15px; font-weight: 700;
+      margin: 16px 0 10px; font-size: 15px; font-weight: 700;
     }
     .badge {
       display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: var(--primary-soft); color: var(--primary);
+      padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.3px; background: var(--primary-soft); color: var(--primary);
     }
-    .progress-track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+    .progress-track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 10px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); border-radius: 99px; transition: width 0.3s ease; }
 
     .btn {
@@ -111,21 +116,27 @@
     .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-2)); color: #fff; }
     .btn-soft { background: var(--primary-soft); color: var(--primary); }
     .btn-outline { background: var(--surface); border: 1px solid var(--border); color: var(--text); }
-    .btn-success { background: var(--success); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 10px; }
+    .btn-danger { background: rgba(239, 68, 68, 0.12); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.25); }
+    .btn-danger-solid { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 11px; font-size: 12px; border-radius: 10px; }
 
     input, textarea, select {
-      width: 100%; padding: 11px 12px; border-radius: 12px;
+      width: 100%; padding: 11px 13px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--surface); color: var(--text);
       font-family: inherit; font-size: 14px; outline: none;
     }
     input:focus, textarea:focus, select:focus { border-color: var(--primary); }
 
+    .subject-card {
+      display: flex; flex-direction: column; gap: 6px;
+      transition: transform 0.15s, border-color 0.15s; margin-bottom: 0;
+    }
+    .subject-card:hover { border-color: var(--primary-2); }
+
     /* Flashcard */
-    .flashcard-scene { perspective: 1200px; margin: 14px 0; }
+    .flashcard-scene { perspective: 1200px; margin: 12px auto; max-width: 740px; }
     .flashcard {
-      position: relative; width: 100%; min-height: 240px;
+      position: relative; width: 100%; min-height: 200px;
       transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(.2,.8,.2,1);
       cursor: pointer;
     }
@@ -133,33 +144,48 @@
     .card-face {
       position: absolute; inset: 0; backface-visibility: hidden;
       background: var(--surface); border: 2px solid var(--primary-soft);
-      border-radius: 22px; padding: 24px; box-shadow: var(--shadow);
+      border-radius: 22px; padding: 20px; box-shadow: var(--shadow);
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
     }
     .card-face.back { transform: rotateY(180deg); border-color: var(--primary); background: var(--surface-2); }
-    .card-face h3 { margin: 8px 0; font-size: 19px; line-height: 1.45; }
-    .card-face p { margin: 6px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .card-face h3 { margin: 8px 0; font-size: 18px; line-height: 1.45; }
+    .card-face p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
 
-    /* Subject Item */
-    .subject-card {
-      display: flex; flex-direction: column; gap: 6px; cursor: pointer;
-      transition: transform 0.15s;
+    /* Inline Apple Pencil Canvas beneath Question */
+    .answer-box {
+      max-width: 740px; margin: 14px auto 0;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 14px; box-shadow: var(--shadow);
     }
-    .subject-card:active { transform: scale(0.99); }
-
-    /* Handwriting Canvas (Apple Pencil Ready) */
-    .essay-mode-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .mode-pill {
-      flex: 1; padding: 10px; border-radius: 12px; text-align: center; font-weight: 600; font-size: 14px;
-      background: var(--surface-2); color: var(--muted); border: 1px solid transparent; cursor: pointer;
+    .answer-box.fullscreen-pencil {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      max-width: 100%;
+      width: 100%;
+      height: 100dvh;
+      margin: 0;
+      border-radius: 0;
+      display: flex;
+      flex-direction: column;
+      padding: max(12px, env(safe-area-inset-top)) 14px max(14px, env(safe-area-inset-bottom));
     }
-    .mode-pill.active { background: var(--primary); color: #fff; }
+    .answer-box.fullscreen-pencil .canvas-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .answer-box.fullscreen-pencil #inlinePencilCanvas {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+    }
     .canvas-toolbar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
-      padding: 10px; background: var(--surface-2); border-radius: 14px; margin-bottom: 10px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      padding: 8px 10px; background: var(--surface-2); border-radius: 14px; margin-bottom: 10px;
     }
     .color-dot {
-      width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; cursor: pointer;
+      width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; cursor: pointer;
       box-shadow: 0 1px 4px rgba(0,0,0,0.2);
     }
     .color-dot.active { outline: 2px solid var(--primary); outline-offset: 2px; }
@@ -168,90 +194,94 @@
       border-radius: 16px; overflow: hidden; background: #FFFDF9;
       background-image: linear-gradient(to bottom, transparent 31px, #E9E4F5 32px);
       background-size: 100% 32px;
-      touch-action: none; /* Quan trọng cho Apple Pencil trên iPad */
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
-    #handwriteCanvas {
-      display: block; width: 100%; height: 420px; cursor: crosshair; touch-action: none;
+    #inlinePencilCanvas {
+      display: block; width: 100%; height: 290px; cursor: crosshair;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
-    /* Files & Images Grid */
-    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-top: 10px; }
+    .file-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin-top: 12px; }
     .file-item {
       border: 1px solid var(--border); border-radius: 14px; padding: 10px; background: var(--surface-2);
       display: flex; flex-direction: column; gap: 6px; position: relative;
     }
-    .file-item img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; background: #fff; }
+    .file-item img { width: 100%; height: 105px; object-fit: cover; border-radius: 10px; background: #fff; }
     .file-name { font-size: 12px; font-weight: 600; word-break: break-word; }
     .file-meta { font-size: 11px; color: var(--muted); }
     .del-file {
       position: absolute; top: 6px; right: 6px; width: 24px; height: 24px;
-      border-radius: 50%; border: none; background: rgba(0,0,0,0.6); color: #fff;
+      border-radius: 50%; border: none; background: rgba(0,0,0,0.65); color: #fff;
       cursor: pointer; font-size: 12px; display: grid; place-items: center;
     }
 
-    /* Chart Bars */
     .chart-bars { display: flex; align-items: flex-end; justify-content: space-between; height: 140px; gap: 8px; padding-top: 16px; }
     .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
-    .bar { width: 100%; max-width: 36px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--primary-2), var(--primary)); transition: height 0.4s ease; }
+    .bar { width: 100%; max-width: 38px; border-radius: 8px 8px 4px 4px; background: linear-gradient(180deg, var(--primary-2), var(--primary)); transition: height 0.4s ease; }
     .bar-lbl { font-size: 11px; color: var(--muted); }
 
-    /* Bottom Nav */
     .bottom-nav {
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
-      width: 100%; max-width: 960px; z-index: 30;
+      width: 100%; max-width: 1040px; z-index: 30;
       display: grid; grid-template-columns: repeat(5, 1fr);
-      background: rgba(255,255,255,0.92); backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 8px 6px max(10px, env(safe-area-inset-bottom));
     }
-    [data-theme="dark"] .bottom-nav { background: rgba(26,22,43,0.94); }
+    [data-theme="dark"] .bottom-nav { background: rgba(24,20,40,0.95); }
     .nav-btn {
       border: none; background: transparent; color: var(--muted);
       display: flex; flex-direction: column; align-items: center; gap: 4px;
-      font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 0;
+      font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px 0; border-radius: 10px;
     }
-    .nav-btn.active { color: var(--primary); }
-    .nav-btn svg { width: 22px; height: 22px; }
+    .nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .nav-btn svg { width: 21px; height: 21px; }
 
-    /* Toast */
     .toast {
-      position: fixed; bottom: 94px; left: 50%; transform: translateX(-50%) translateY(20px);
+      position: fixed; bottom: 92px; left: 50%; transform: translateX(-50%) translateY(20px);
       background: #1E1B4B; color: #fff; padding: 10px 18px; border-radius: 999px;
-      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 50;
+      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: 0.25s; z-index: 80;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 60;
     }
     .modal-backdrop.open { display: flex; }
     .modal {
-      width: 100%; max-width: 460px; background: var(--surface); border-radius: 20px;
-      padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow);
+      width: 100%; max-width: 500px; background: var(--surface); border-radius: 20px;
+      padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); max-height: 90vh; overflow-y: auto;
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <!-- Topbar -->
     <header class="topbar">
       <div class="brand">
         <div class="brand-badge">M+</div>
         <span id="pageTitle">MedAHA</span>
       </div>
-      <div style="display:flex;gap:8px;">
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button class="btn btn-soft btn-sm" onclick="openModal('modalSubject')">+ Môn mới</button>
         <button class="icon-btn" id="themeBtn" title="Chuyển chế độ Sáng/Tối">🌙</button>
       </div>
     </header>
 
     <!-- 1. TRANG CHỦ -->
     <section id="view-home" class="view active">
-      <div class="card" style="background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border:none;">
-        <div style="font-size:13px;opacity:0.9;">Xin chào, Sinh viên Y khoa</div>
-        <div style="font-size:21px;font-weight:800;margin:4px 0 12px;">Hôm nay bạn muốn ôn gì?</div>
-        <button class="btn" style="background:#fff;color:var(--primary);" onclick="goTab('study')">Bắt đầu ôn Flashcard →</button>
+      <div class="hero-banner">
+        <div>
+          <div style="font-size:13px;opacity:0.9;">Xin chào, Sinh viên Y khoa</div>
+          <div style="font-size:22px;font-weight:800;margin-top:4px;">Hôm nay bạn muốn ôn gì?</div>
+        </div>
+        <button class="btn" style="background:#fff;color:var(--primary);" onclick="goTab('study')">Vào ôn tập & viết tay →</button>
       </div>
 
       <div class="grid-3">
@@ -270,33 +300,36 @@
       </div>
 
       <div class="section-title">
-        <span>Tiếp tục học</span>
-        <span style="color:var(--primary);font-size:13px;cursor:pointer;" onclick="goTab('subjects')">Xem tất cả</span>
+        <span>Môn học học kỳ hiện tại</span>
+        <span style="color:var(--primary);font-size:13px;cursor:pointer;" onclick="goTab('subjects')">Quản lý môn</span>
       </div>
-      <div id="homeSubjects"></div>
+      <div class="grid-2" id="homeSubjects"></div>
 
       <div class="section-title"><span>Thao tác nhanh</span></div>
       <div class="grid-2">
-        <button class="btn btn-soft" onclick="openModal('modalCard')">+ Tạo thẻ Flashcard</button>
-        <button class="btn btn-outline" onclick="openEssay()">✍️ Thi tự luận / Apple Pencil</button>
+        <button class="btn btn-soft" onclick="openModal('modalGenerate')">📄 Gửi tài liệu & Tự soạn câu hỏi</button>
+        <button class="btn btn-outline" onclick="openModal('modalSubject')">+ Thêm môn học kỳ mới</button>
       </div>
     </section>
 
     <!-- 2. MÔN HỌC -->
     <section id="view-subjects" class="view">
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <input type="text" id="subjectSearch" placeholder="Tìm môn học (Giải phẫu, Dược lý...)" oninput="renderSubjects()" />
-        <button class="btn btn-primary" onclick="openModal('modalSubject')">+ Thêm</button>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <input type="text" id="subjectSearch" placeholder="Tìm môn học hoặc học kỳ..." oninput="renderSubjects()" />
+        <button class="btn btn-primary" onclick="openModal('modalSubject')">+ Thêm môn</button>
       </div>
-      <div id="subjectsList"></div>
+      <div class="grid-2" id="subjectsList"></div>
     </section>
 
-    <!-- 3. HỌC THUỘC (FLASHCARD) -->
+    <!-- 3. HỌC THUỘC + VIẾT TAY APPLE PENCIL NGAY DƯỚI CÂU HỎI -->
     <section id="view-study" class="view">
-      <div class="card" style="padding:12px 14px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:600;">
-          <select id="studySubjectFilter" style="width:auto;padding:6px 10px;" onchange="resetStudyQueue()"></select>
-          <span id="studyCounter">0/0</span>
+      <div class="card" style="padding:12px 14px;max-width:740px;margin:0 auto 12px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;">
+          <select id="studySubjectFilter" style="width:auto;min-width:170px;padding:7px 10px;" onchange="resetStudyQueue()"></select>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="btn btn-soft btn-sm" onclick="openModal('modalGenerate')">📄 Soạn từ tài liệu</button>
+            <span id="studyCounter">0/0</span>
+          </div>
         </div>
         <div class="progress-track"><div class="progress-fill" id="studyProgress" style="width:0%"></div></div>
       </div>
@@ -305,39 +338,71 @@
         <div class="flashcard" id="flashcard" onclick="this.classList.toggle('flipped')">
           <div class="card-face front">
             <span class="badge" id="cardSubjectBadge">Y khoa</span>
-            <h3 id="cardFront">Chạm để lật thẻ</h3>
-            <p>Chạm vào thẻ để xem đáp án</p>
+            <h3 id="cardFront">Chạm để lật xem đáp án gợi ý</h3>
+            <p>Viết câu trả lời bằng Apple Pencil ngay khung bên dưới</p>
           </div>
           <div class="card-face back">
-            <span class="badge">Đáp án</span>
+            <span class="badge">Đáp án / Ý chính gợi ý</span>
             <h3 id="cardBack" style="font-size:16px;font-weight:600;"></h3>
           </div>
         </div>
       </div>
 
-      <div class="grid-2">
+      <div class="grid-2" style="max-width:740px;margin:0 auto 12px;">
         <button class="btn btn-outline" onclick="answerCard(false)">✕ Chưa nhớ</button>
-        <button class="btn btn-primary" onclick="answerCard(true)">✓ Đã nhớ</button>
+        <button class="btn btn-primary" onclick="answerCard(true)">✓ Đã nhớ & Câu tiếp</button>
       </div>
 
-      <button class="btn btn-soft" style="width:100%;" onclick="openEssay()">✍️ Luyện viết tự luận / Vẽ bằng Apple Pencil</button>
+      <div class="answer-box" id="pencilAnswerBox">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <div style="font-weight:700;font-size:14px;">✍️ Viết tay trả lời bằng Apple Pencil</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-sm btn-soft" onclick="saveAnswerDrawing()">Lưu bài viết</button>
+            <button class="btn btn-sm btn-outline" onclick="downloadAnswerPNG()">Tải PNG</button>
+          </div>
+        </div>
+
+        <div class="canvas-toolbar">
+          <div class="color-dot active" style="background:#1E1B4B;" onclick="setPenColor('#1E1B4B', this)" title="Mực xanh đen"></div>
+          <div class="color-dot" style="background:#6D28D9;" onclick="setPenColor('#6D28D9', this)" title="Mực tím"></div>
+          <div class="color-dot" style="background:#DC2626;" onclick="setPenColor('#DC2626', this)" title="Mực đỏ"></div>
+          <div class="color-dot" style="background:#059669;" onclick="setPenColor('#059669', this)" title="Mực xanh lá"></div>
+          <button class="btn btn-sm btn-soft" id="toolPen" onclick="setTool('pen')">Bút</button>
+          <button class="btn btn-sm btn-outline" id="toolHighlighter" onclick="setTool('highlighter')">Dạ quang</button>
+          <button class="btn btn-sm btn-outline" id="toolEraser" onclick="setTool('eraser')">Tẩy</button>
+          <input type="range" id="penSize" min="1" max="16" value="3" style="width:76px;padding:0;" />
+          <button class="btn btn-sm btn-outline" onclick="undoStroke()">Hoàn tác</button>
+          <button class="btn btn-sm btn-outline" onclick="clearCanvas()">Xóa bảng</button>
+          <button class="btn btn-sm btn-soft" id="btnPencilOnly" onclick="togglePencilOnly()">Chỉ Pencil: BẬT</button>
+          <button class="btn btn-sm btn-outline" id="btnFullscreenPencil" onclick="toggleFullscreenPencil()">Phóng to</button>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="inlinePencilCanvas"></canvas>
+        </div>
+      </div>
+
+      <div class="answer-box" style="margin-top:12px;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Bài viết tay đã lưu</div>
+        <div id="savedAnswersList"></div>
+      </div>
     </section>
 
     <!-- 4. THỐNG KÊ -->
     <section id="view-stats" class="view">
       <div class="grid-2">
-        <div class="card">
+        <div class="card" style="margin-bottom:0;">
           <div style="font-size:12px;color:var(--muted);">Tổng thẻ đã thuộc</div>
           <div style="font-size:28px;font-weight:800;color:var(--primary);" id="statLearned">0</div>
         </div>
-        <div class="card">
-          <div style="font-size:12px;color:var(--muted);">Bài tự luận đã lưu</div>
+        <div class="card" style="margin-bottom:0;">
+          <div style="font-size:12px;color:var(--muted);">Bài viết tay đã lưu</div>
           <div style="font-size:28px;font-weight:800;color:var(--primary);" id="statEssays">0</div>
         </div>
       </div>
-      <div class="card">
+      <div class="card" style="margin-top:14px;">
         <div style="font-weight:700;margin-bottom:4px;">Hoạt động học tập 7 ngày qua</div>
-        <div style="font-size:12px;color:var(--muted);">Số thẻ ôn tập mỗi ngày</div>
+        <div style="font-size:12px;color:var(--muted);">Số lượt ôn tập mỗi ngày</div>
         <div class="chart-bars" id="weeklyChart"></div>
       </div>
       <div class="card">
@@ -352,7 +417,7 @@
         <div style="width:56px;height:56px;border-radius:18px;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:24px;font-weight:800;">BS</div>
         <div>
           <div style="font-weight:800;font-size:17px;">Sinh viên Y khoa</div>
-          <div style="font-size:13px;color:var(--muted);">MedAHA • Lưu dữ liệu cục bộ (Offline)</div>
+          <div style="font-size:13px;color:var(--muted);">MedAHA • Lưu dữ liệu cục bộ trên thiết bị</div>
         </div>
       </div>
       <div class="card">
@@ -363,104 +428,52 @@
         </div>
       </div>
       <div class="card">
-        <div style="font-weight:700;margin-bottom:8px;">Cài đặt & Dữ liệu</div>
-        <div style="display:flex;flex-direction:column;gap:8px;">
-          <button class="btn btn-outline" onclick="exportData()">⬇️ Xuất sao lưu dữ liệu (.json)</button>
-          <button class="btn btn-danger" onclick="resetAllData()">Khôi phục dữ liệu mẫu ban đầu</button>
+        <div style="font-weight:700;margin-bottom:8px;">Sao lưu & Khôi phục</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button class="btn btn-outline" onclick="exportData()">⬇️ Xuất sao lưu (.json)</button>
+          <button class="btn btn-danger-solid" onclick="resetAllData()">Khôi phục dữ liệu mẫu</button>
         </div>
       </div>
     </section>
 
-    <!-- SUB-SCREEN: CHI TIẾT MÔN HỌC + UPLOAD ẢNH / FILE -->
+    <!-- SUB-SCREEN: CHI TIẾT MÔN HỌC -->
     <section id="view-detail" class="view">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-        <button class="icon-btn" onclick="goTab('subjects')">←</button>
-        <div style="font-weight:800;font-size:18px;" id="detailTitle">Chi tiết môn học</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="icon-btn" onclick="goTab('subjects')">←</button>
+          <div style="font-weight:800;font-size:18px;" id="detailTitle">Chi tiết môn học</div>
+        </div>
+        <button class="btn btn-danger btn-sm" onclick="deleteSubject(currentDetailSubjectId)">🗑 Xóa môn</button>
       </div>
+
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <span class="badge" id="detailCode">MED</span>
           <span id="detailCount" style="font-size:13px;color:var(--muted);">0 thẻ</span>
         </div>
         <div class="progress-track"><div class="progress-fill" id="detailProgress" style="width:0%"></div></div>
-        <div style="display:flex;gap:8px;margin-top:12px;">
-          <button class="btn btn-primary" style="flex:1;" onclick="studyCurrentSubject()">▶ Ôn môn này</button>
-          <button class="btn btn-soft" style="flex:1;" onclick="openModal('modalCard')">+ Thêm thẻ</button>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="studyCurrentSubject()">▶ Ôn & Viết tay môn này</button>
+          <button class="btn btn-soft" style="flex:1;" onclick="openModal('modalGenerate')">📄 Soạn câu hỏi từ tài liệu</button>
         </div>
       </div>
 
-      <!-- UPLOAD ẢNH VÀ TÀI LIỆU -->
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
           <div>
-            <div style="font-weight:700;">Tài liệu & Ảnh ghi chú</div>
-            <div style="font-size:12px;color:var(--muted);">Hỗ trợ ảnh (PNG/JPG) và file (PDF, DOC, TXT...)</div>
+            <div style="font-weight:700;">Tài liệu & Ảnh ghi chú môn học</div>
+            <div style="font-size:12px;color:var(--muted);">Hỗ trợ tải ảnh, TXT/MD/CSV và file PDF/DOC</div>
           </div>
           <label class="btn btn-primary btn-sm" style="cursor:pointer;">
-            + Tải ảnh / File
-            <input type="file" id="fileUploadInput" multiple accept="image/*,.pdf,.doc,.docx,.txt,.ppt,.pptx" style="display:none;" onchange="handleFileUpload(event)" />
+            + Tải tài liệu / Ảnh
+            <input type="file" id="fileUploadInput" multiple accept="image/*,.txt,.md,.csv,.pdf,.doc,.docx,.ppt,.pptx" style="display:none;" onchange="handleFileUpload(event)" />
           </label>
         </div>
         <div class="file-list" id="detailFiles"></div>
       </div>
     </section>
 
-    <!-- SUB-SCREEN: THI TỰ LUẬN & VIẾT TAY APPLE PENCIL -->
-    <section id="view-essay" class="view">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;">
-        <button class="icon-btn" onclick="goTab('study')">←</button>
-        <div style="font-weight:800;font-size:18px;">Luyện viết tự luận / Ca lâm sàng</div>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:700;margin-bottom:6px;">Đề bài</div>
-        <textarea id="essayPrompt" rows="2" placeholder="Nhập hoặc chọn câu hỏi tự luận...">Trình bày cơ chế bệnh sinh và xử trí ban đầu của sốc phản vệ theo phác đồ hiện hành.</textarea>
-      </div>
-
-      <div class="essay-mode-tabs">
-        <div class="mode-pill active" id="tabWritePencil" onclick="setEssayMode('draw')">✍️ Viết tay (Apple Pencil / iPad)</div>
-        <div class="mode-pill" id="tabWriteText" onclick="setEssayMode('text')">⌨️ Gõ văn bản</div>
-      </div>
-
-      <!-- Chế độ viết tay -->
-      <div id="essayDrawPane" class="card" style="padding:12px;">
-        <div class="canvas-toolbar">
-          <div class="color-dot active" style="background:#1E1B4B;" onclick="setPenColor('#1E1B4B', this)" title="Mực đen xanh"></div>
-          <div class="color-dot" style="background:#6D28D9;" onclick="setPenColor('#6D28D9', this)" title="Mực tím"></div>
-          <div class="color-dot" style="background:#DC2626;" onclick="setPenColor('#DC2626', this)" title="Mực đỏ"></div>
-          <div class="color-dot" style="background:#059669;" onclick="setPenColor('#059669', this)" title="Mực xanh lá"></div>
-          <button class="btn btn-sm btn-soft" id="toolPen" onclick="setTool('pen')">Bút</button>
-          <button class="btn btn-sm btn-outline" id="toolHighlighter" onclick="setTool('highlighter')">Dạ quang</button>
-          <button class="btn btn-sm btn-outline" id="toolEraser" onclick="setTool('eraser')">Tẩy</button>
-          <input type="range" id="penSize" min="1" max="16" value="3" style="width:90px;padding:0;" />
-          <button class="btn btn-sm btn-outline" onclick="undoStroke()">Hoàn tác</button>
-          <button class="btn btn-sm btn-outline" onclick="clearCanvas()">Xóa bảng</button>
-        </div>
-        <div class="canvas-wrap">
-          <canvas id="handwriteCanvas"></canvas>
-        </div>
-        <div style="font-size:12px;color:var(--muted);margin-top:8px;">
-          Mẹo trên iPad: Hỗ trợ lực nhấn <strong>Apple Pencil</strong> và tự động chống chạm nhầm (palm rejection cơ bản khi vẽ bằng bút).
-        </div>
-      </div>
-
-      <!-- Chế độ gõ văn bản -->
-      <div id="essayTextPane" class="card" style="display:none;">
-        <textarea id="essayTextInput" rows="10" placeholder="Nhập bài làm tự luận hoặc phân tích ca lâm sàng..."></textarea>
-      </div>
-
-      <div style="display:flex;gap:8px;margin-bottom:14px;">
-        <button class="btn btn-primary" style="flex:1;" onclick="saveEssay()">✓ Lưu bài làm</button>
-        <button class="btn btn-outline" onclick="downloadCanvasPNG()">⬇️ Lưu ảnh bài viết</button>
-      </div>
-
-      <div class="card">
-        <div style="font-weight:700;margin-bottom:8px;">Các bài đã lưu</div>
-        <div id="savedEssaysList"></div>
-      </div>
-    </section>
-
-    <!-- Bottom Navigation -->
+    <!-- Bottom Nav -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-tab="home" onclick="goTab('home')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
@@ -488,9 +501,9 @@
   <!-- Modal Thêm Môn học -->
   <div class="modal-backdrop" id="modalSubject">
     <div class="modal">
-      <h3 style="margin-top:0;">Thêm môn học mới</h3>
-      <input id="newSubCode" placeholder="Mã môn (VD: SINHLY)" style="margin-bottom:8px;" />
-      <input id="newSubName" placeholder="Tên môn học (VD: Sinh lý học)" style="margin-bottom:12px;" />
+      <h3 style="margin-top:0;">Thêm môn học kỳ mới</h3>
+      <input id="newSubCode" placeholder="Mã môn / Học kỳ (VD: HK2-NOI)" style="margin-bottom:8px;" />
+      <input id="newSubName" placeholder="Tên môn học (VD: Nội cơ sở)" style="margin-bottom:12px;" />
       <div style="display:flex;gap:8px;justify-content:flex-end;">
         <button class="btn btn-outline" onclick="closeModal('modalSubject')">Hủy</button>
         <button class="btn btn-primary" onclick="addSubject()">Thêm môn</button>
@@ -498,16 +511,22 @@
     </div>
   </div>
 
-  <!-- Modal Thêm Thẻ -->
-  <div class="modal-backdrop" id="modalCard">
+  <!-- Modal Gửi Tài Liệu & Tự Soạn Câu Hỏi -->
+  <div class="modal-backdrop" id="modalGenerate">
     <div class="modal">
-      <h3 style="margin-top:0;">Tạo thẻ Flashcard mới</h3>
-      <select id="newCardSubject" style="margin-bottom:8px;"></select>
-      <textarea id="newCardFront" rows="2" placeholder="Câu hỏi / Thuật ngữ mặt trước..." style="margin-bottom:8px;"></textarea>
-      <textarea id="newCardBack" rows="3" placeholder="Đáp án / Cơ chế mặt sau..." style="margin-bottom:12px;"></textarea>
+      <h3 style="margin-top:0;">Gửi tài liệu & Tự soạn câu hỏi ôn tập</h3>
+      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Chọn môn học</label>
+      <select id="genSubjectSelect" style="margin-bottom:10px;"></select>
+
+      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Tải file tài liệu (.txt, .md, .csv hoặc PDF/DOC/Ảnh)</label>
+      <input type="file" id="genFileInput" accept=".txt,.md,.csv,.pdf,.doc,.docx,image/*" onchange="handleGenFile(event)" style="margin-bottom:10px;" />
+
+      <label style="font-size:12px;color:var(--muted);display:block;margin-bottom:4px;">Nội dung bài giảng / ghi chú</label>
+      <textarea id="genSourceText" rows="6" placeholder="Dán nội dung bài giảng, cơ chế bệnh sinh, phác đồ hoặc chọn file .txt/.md để tự động tách ý và soạn câu hỏi ôn tập..." style="margin-bottom:12px;"></textarea>
+
       <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button class="btn btn-outline" onclick="closeModal('modalCard')">Hủy</button>
-        <button class="btn btn-primary" onclick="addCard()">Lưu thẻ</button>
+        <button class="btn btn-outline" onclick="closeModal('modalGenerate')">Đóng</button>
+        <button class="btn btn-primary" onclick="generateQuestionsFromText()">✨ Soạn câu hỏi & Bắt đầu ôn</button>
       </div>
     </div>
   </div>
@@ -525,31 +544,25 @@
         { id: 's3', code: 'SINHLY', name: 'Sinh lý bệnh', files: [] }
       ],
       cards: [
-        { id: 'c1', subjectId: 's1', front: 'Dây thần kinh sọ số X có tên gọi là gì?', back: 'Dây thần kinh lang thang (Nervus vagus) — chi phối phó giao cảm cho tim, phổi và ống tiêu hóa.', learned: false },
-        { id: 'c2', subjectId: 's1', front: 'Động mạch vành trái chia thành 2 nhánh chính nào?', back: 'Nhánh liên thất trước (LAD) và nhánh mũ (LCx).', learned: true },
-        { id: 'c3', subjectId: 's2', front: 'Thuốc đầu tay trong xử trí sốc phản vệ là gì?', back: 'Adrenalin (Epinephrine) tiêm bắp (IM) càng sớm càng tốt.', learned: false },
-        { id: 'c4', subjectId: 's3', front: 'Tam chứng Beck trong chèn ép tim cấp gồm những gì?', back: 'Tụt huyết áp, tĩnh mạch cổ nổi và tiếng tim mờ.', learned: false }
+        { id: 'c1', subjectId: 's1', front: 'Dây thần kinh sọ số X có tên gọi và chức năng chính nào?', back: 'Dây thần kinh lang thang (Nervus vagus) — chi phối phó giao cảm cho tim, phổi và đường tiêu hóa.', learned: false },
+        { id: 'c2', subjectId: 's2', front: 'Trình bày thuốc đầu tay và đường dùng trong xử trí sốc phản vệ.', back: 'Adrenalin (Epinephrine) tiêm bắp (IM) mặt trước ngoài đùi càng sớm càng tốt.', learned: false },
+        { id: 'c3', subjectId: 's3', front: 'Nêu các dấu hiệu thuộc tam chứng Beck trong chèn ép tim cấp.', back: 'Tụt huyết áp, tĩnh mạch cổ nổi và tiếng tim mờ.', learned: false }
       ],
       essays: []
     };
 
-    let state = JSON.parse(localStorage.getItem('medaha_state')) || DEFAULT_STATE;
+    let state = JSON.parse(localStorage.getItem('medaha_state_v2')) || DEFAULT_STATE;
     let currentDetailSubjectId = state.subjects[0]?.id || null;
     let studyQueue = [];
     let currentStudyIndex = 0;
 
-    function saveState() {
-      localStorage.setItem('medaha_state', JSON.stringify(state));
-    }
-
+    function saveState() { localStorage.setItem('medaha_state_v2', JSON.stringify(state)); }
     function showToast(msg) {
       const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
+      t.textContent = msg; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 2200);
     }
 
-    // Theme
     function applyTheme() {
       document.documentElement.setAttribute('data-theme', state.theme);
       document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
@@ -559,16 +572,25 @@
       saveState(); applyTheme();
     };
 
-    // Navigation
+    let isPencilFullscreen = false;
+
     function goTab(tab) {
+      if (isPencilFullscreen && tab !== 'study') {
+        toggleFullscreenPencil();
+      }
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById('view-' + tab).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      const titles = { home: 'MedAHA', subjects: 'Môn học', study: 'Học thuộc', stats: 'Thống kê', profile: 'Cá nhân', detail: 'Chi tiết môn học', essay: 'Thi tự luận' };
+      const titles = { home: 'MedAHA', subjects: 'Môn học', study: 'Ôn tập & Viết tay', stats: 'Thống kê', profile: 'Cá nhân', detail: 'Chi tiết môn học' };
       document.getElementById('pageTitle').textContent = titles[tab] || 'MedAHA';
       if (tab === 'home') renderHome();
       if (tab === 'subjects') renderSubjects();
-      if (tab === 'study') { populateSubjectSelects(); resetStudyQueue(); }
+      if (tab === 'study') {
+        populateSubjectSelects();
+        resetStudyQueue();
+        setTimeout(resizeCanvas, 50);
+        renderSavedAnswers();
+      }
       if (tab === 'stats') renderStats();
       if (tab === 'profile') document.getElementById('dailyGoalInput').value = state.dailyGoal;
     }
@@ -579,29 +601,26 @@
       renderDetail();
     }
 
-    function openEssay() {
-      goTab('essay');
-      setTimeout(resizeCanvas, 50);
-      renderSavedEssays();
-    }
-
     function openModal(id) {
       populateSubjectSelects();
+      if (id === 'modalGenerate' && currentDetailSubjectId) {
+        const sel = document.getElementById('genSubjectSelect');
+        if (sel && state.subjects.some(s => s.id === currentDetailSubjectId)) {
+          sel.value = currentDetailSubjectId;
+        }
+      }
       document.getElementById(id).classList.add('open');
     }
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function populateSubjectSelects() {
       const opts = state.subjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
       const f = document.getElementById('studySubjectFilter');
       if (f) f.innerHTML = `<option value="all">Tất cả môn</option>` + opts;
-      const nc = document.getElementById('newCardSubject');
-      if (nc) nc.innerHTML = opts;
+      const g = document.getElementById('genSubjectSelect');
+      if (g) g.innerHTML = opts || `<option value="">Chưa có môn học</option>`;
     }
 
-    // Home
     function renderHome() {
       const due = state.cards.filter(c => !c.learned).length;
       const learned = state.cards.filter(c => c.learned).length;
@@ -610,24 +629,22 @@
       const pct = Math.min(100, Math.round((learned / Math.max(1, state.dailyGoal)) * 100));
       document.getElementById('homeGoal').textContent = pct + '%';
 
-      const container = document.getElementById('homeSubjects');
-      container.innerHTML = state.subjects.slice(0, 3).map(sub => {
+      document.getElementById('homeSubjects').innerHTML = state.subjects.slice(0, 4).map(sub => {
         const cards = state.cards.filter(c => c.subjectId === sub.id);
         const done = cards.filter(c => c.learned).length;
         const spct = cards.length ? Math.round((done / cards.length) * 100) : 0;
         return `
           <div class="card subject-card" onclick="openDetail('${sub.id}')">
             <div style="display:flex;justify-content:space-between;align-items:center;">
-              <div><span class="badge">${sub.code}</span></div>
-              <span style="font-size:12px;color:var(--muted);">${done}/${cards.length} thẻ</span>
+              <span class="badge">${sub.code}</span>
+              <span style="font-size:12px;color:var(--muted);">${done}/${cards.length} câu</span>
             </div>
             <div style="font-weight:700;font-size:16px;">${sub.name}</div>
             <div class="progress-track"><div class="progress-fill" style="width:${spct}%"></div></div>
           </div>`;
-      }).join('');
+      }).join('') || '<div class="card" style="color:var(--muted);">Chưa có môn học nào. Hãy bấm "+ Môn mới" để bắt đầu học kỳ.</div>';
     }
 
-    // Subjects
     function renderSubjects() {
       const q = (document.getElementById('subjectSearch').value || '').toLowerCase();
       const filtered = state.subjects.filter(s => s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q));
@@ -636,29 +653,52 @@
         const done = cards.filter(c => c.learned).length;
         const pct = cards.length ? Math.round((done / cards.length) * 100) : 0;
         return `
-          <div class="card subject-card" onclick="openDetail('${sub.id}')">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div class="card subject-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
               <span class="badge">${sub.code}</span>
-              <span style="font-size:12px;color:var(--muted);">${sub.files.length} tài liệu • ${cards.length} thẻ</span>
+              <button class="btn btn-danger btn-sm" onclick="event.stopPropagation(); deleteSubject('${sub.id}')">Xóa môn</button>
             </div>
-            <div style="font-weight:700;font-size:16px;">${sub.name}</div>
-            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div onclick="openDetail('${sub.id}')" style="cursor:pointer;">
+              <div style="font-weight:700;font-size:16px;margin-top:4px;">${sub.name}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${sub.files.length} tài liệu • ${done}/${cards.length} câu đã thuộc</div>
+              <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+            </div>
           </div>`;
-      }).join('') || '<div class="card" style="text-align:center;color:var(--muted);">Chưa tìm thấy môn học.</div>';
+      }).join('') || '<div class="card" style="text-align:center;color:var(--muted);">Chưa có môn học nào. Nhấn "+ Thêm môn" để tạo cho kỳ học mới.</div>';
     }
 
     function addSubject() {
       const code = document.getElementById('newSubCode').value.trim().toUpperCase() || 'MONHOC';
       const name = document.getElementById('newSubName').value.trim();
       if (!name) return showToast('Vui lòng nhập tên môn học');
-      state.subjects.push({ id: 's' + Date.now(), code, name, files: [] });
+      const newSub = { id: 's' + Date.now(), code, name, files: [] };
+      state.subjects.unshift(newSub);
+      currentDetailSubjectId = newSub.id;
       saveState(); closeModal('modalSubject');
       document.getElementById('newSubCode').value = '';
       document.getElementById('newSubName').value = '';
-      renderSubjects(); showToast('Đã thêm môn học');
+      renderSubjects(); renderHome(); showToast('Đã thêm môn ' + name);
     }
 
-    // Detail + Upload ảnh & file
+    function deleteSubject(subjectId) {
+      const sub = state.subjects.find(s => s.id === subjectId);
+      if (!sub) return;
+      if (!confirm(`Xóa môn "${sub.name}" cùng toàn bộ câu hỏi và tài liệu thuộc môn này?`)) return;
+      state.subjects = state.subjects.filter(s => s.id !== subjectId);
+      state.cards = state.cards.filter(c => c.subjectId !== subjectId);
+      if (currentDetailSubjectId === subjectId) {
+        currentDetailSubjectId = state.subjects[0]?.id || null;
+      }
+      saveState();
+      renderSubjects();
+      renderHome();
+      if (document.getElementById('view-detail').classList.contains('active')) {
+        if (currentDetailSubjectId) renderDetail();
+        else goTab('subjects');
+      }
+      showToast('Đã xóa môn ' + sub.name);
+    }
+
     function renderDetail() {
       const sub = state.subjects.find(s => s.id === currentDetailSubjectId);
       if (!sub) return;
@@ -666,12 +706,12 @@
       document.getElementById('detailCode').textContent = sub.code;
       const cards = state.cards.filter(c => c.subjectId === sub.id);
       const done = cards.filter(c => c.learned).length;
-      document.getElementById('detailCount').textContent = `${done}/${cards.length} thẻ đã thuộc`;
+      document.getElementById('detailCount').textContent = `${done}/${cards.length} câu đã thuộc`;
       document.getElementById('detailProgress').style.width = (cards.length ? Math.round((done / cards.length) * 100) : 0) + '%';
 
       const filesEl = document.getElementById('detailFiles');
       if (!sub.files.length) {
-        filesEl.innerHTML = '<div style="font-size:13px;color:var(--muted);grid-column:1/-1;padding:12px 0;">Chưa có ảnh hoặc tài liệu nào. Nhấn "+ Tải ảnh / File" để thêm.</div>';
+        filesEl.innerHTML = '<div style="font-size:13px;color:var(--muted);grid-column:1/-1;padding:10px 0;">Chưa có tài liệu hoặc ảnh nào. Nhấn "+ Tải tài liệu / Ảnh" để thêm.</div>';
         return;
       }
       filesEl.innerHTML = sub.files.map((f, idx) => `
@@ -679,35 +719,25 @@
           <button class="del-file" onclick="deleteFile(${idx})">✕</button>
           ${f.type.startsWith('image/')
             ? `<img src="${f.data}" alt="${f.name}" />`
-            : `<div style="height:110px;display:grid;place-items:center;background:#fff;border-radius:10px;font-size:32px;">📄</div>`}
+            : `<div style="height:105px;display:grid;place-items:center;background:#fff;border-radius:10px;font-size:30px;">📄</div>`}
           <div class="file-name">${f.name}</div>
           <div class="file-meta">${f.size}</div>
           <a class="btn btn-soft btn-sm" style="text-decoration:none;" href="${f.data}" download="${f.name}">Mở / Tải</a>
-        </div>
-      `).join('');
+        </div>`).join('');
     }
 
     function handleFileUpload(e) {
       const sub = state.subjects.find(s => s.id === currentDetailSubjectId);
       if (!sub) return;
-      const files = Array.from(e.target.files);
-      files.forEach(file => {
+      Array.from(e.target.files).forEach(file => {
         const reader = new FileReader();
         reader.onload = ev => {
           sub.files.push({
-            name: file.name,
-            type: file.type || 'application/octet-stream',
-            size: Math.max(1, Math.round(file.size / 1024)) + ' KB',
-            data: ev.target.result
+            name: file.name, type: file.type || 'application/octet-stream',
+            size: Math.max(1, Math.round(file.size / 1024)) + ' KB', data: ev.target.result
           });
-          try {
-            saveState();
-            renderDetail();
-            showToast('Đã tải lên ' + file.name);
-          } catch (err) {
-            sub.files.pop();
-            showToast('File quá lớn để lưu bộ nhớ cục bộ (localStorage).');
-          }
+          try { saveState(); renderDetail(); showToast('Đã tải lên ' + file.name); }
+          catch (err) { sub.files.pop(); showToast('File quá lớn cho bộ nhớ cục bộ.'); }
         };
         reader.readAsDataURL(file);
       });
@@ -727,19 +757,71 @@
       resetStudyQueue();
     }
 
-    // Flashcard Study
-    function addCard() {
-      const subjectId = document.getElementById('newCardSubject').value || state.subjects[0].id;
-      const front = document.getElementById('newCardFront').value.trim();
-      const back = document.getElementById('newCardBack').value.trim();
-      if (!front || !back) return showToast('Vui lòng nhập đủ mặt trước và mặt sau');
-      state.cards.push({ id: 'c' + Date.now(), subjectId, front, back, learned: false });
-      saveState(); closeModal('modalCard');
-      document.getElementById('newCardFront').value = '';
-      document.getElementById('newCardBack').value = '';
-      showToast('Đã tạo thẻ mới');
-      renderHome();
-      if (document.getElementById('view-detail').classList.contains('active')) renderDetail();
+    function handleGenFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const sub = state.subjects.find(s => s.id === document.getElementById('genSubjectSelect').value);
+      if (sub) {
+        const dataReader = new FileReader();
+        dataReader.onload = ev => {
+          sub.files.push({
+            name: file.name, type: file.type || 'application/octet-stream',
+            size: Math.max(1, Math.round(file.size / 1024)) + ' KB', data: ev.target.result
+          });
+          try { saveState(); } catch (err) { sub.files.pop(); }
+        };
+        dataReader.readAsDataURL(file);
+      }
+
+      if (/\.(txt|md|csv)$/i.test(file.name) || file.type.startsWith('text/')) {
+        const textReader = new FileReader();
+        textReader.onload = ev => {
+          document.getElementById('genSourceText').value = ev.target.result;
+          showToast('Đã đọc nội dung từ ' + file.name);
+        };
+        textReader.readAsText(file);
+      } else {
+        showToast('Đã đính kèm ' + file.name + '. Dán đoạn văn bản để tách câu hỏi.');
+      }
+    }
+
+    function generateQuestionsFromText() {
+      const subjectId = document.getElementById('genSubjectSelect').value;
+      if (!subjectId) return showToast('Vui lòng tạo môn học trước');
+      const raw = document.getElementById('genSourceText').value.trim();
+      if (!raw) return showToast('Vui lòng chọn file văn bản hoặc dán nội dung tài liệu');
+
+      const chunks = raw
+        .split(/\n+|(?<=[.!?])\s+/)
+        .map(s => s.replace(/^[-*•\d.)]+\s*/, '').trim())
+        .filter(s => s.length >= 25);
+
+      const selectedChunks = chunks.slice(0, 8);
+      if (!selectedChunks.length) return showToast('Nội dung quá ngắn để soạn câu hỏi');
+
+      const created = selectedChunks.map((seg, i) => {
+        const clean = seg.replace(/[.!?]+$/, '');
+        const words = clean.split(/\s+/);
+        const keyPhrase = words.slice(0, Math.min(5, words.length)).join(' ');
+        return {
+          id: 'c' + Date.now() + '_' + i,
+          subjectId,
+          front: `Câu hỏi ôn tập ${i + 1}: Trình bày và giải thích ý trọng tâm về "${keyPhrase}..."?`,
+          back: clean + '.',
+          learned: false
+        };
+      });
+
+      state.cards.unshift(...created);
+      saveState();
+      closeModal('modalGenerate');
+      document.getElementById('genSourceText').value = '';
+      document.getElementById('genFileInput').value = '';
+
+      goTab('study');
+      document.getElementById('studySubjectFilter').value = subjectId;
+      resetStudyQueue();
+      showToast(`Đã soạn ${created.length} câu hỏi từ tài liệu!`);
     }
 
     function resetStudyQueue() {
@@ -750,13 +832,12 @@
     }
 
     function showCurrentCard() {
-      const fc = document.getElementById('flashcard');
-      fc.classList.remove('flipped');
+      document.getElementById('flashcard').classList.remove('flipped');
       const total = studyQueue.length;
       if (!total) {
         document.getElementById('studyCounter').textContent = '0/0';
-        document.getElementById('cardFront').textContent = 'Chưa có thẻ nào trong môn này';
-        document.getElementById('cardBack').textContent = 'Hãy thêm thẻ mới để bắt đầu học!';
+        document.getElementById('cardFront').textContent = 'Chưa có câu hỏi ôn tập cho môn này';
+        document.getElementById('cardBack').textContent = 'Bấm "Soạn từ tài liệu" để tạo câu hỏi và viết tay trả lời.';
         document.getElementById('studyProgress').style.width = '0%';
         return;
       }
@@ -777,10 +858,171 @@
       saveState();
       currentStudyIndex++;
       showCurrentCard();
-      showToast(remembered ? 'Tuyệt vời! Đã đánh dấu thuộc.' : 'Đã đưa vào danh sách cần ôn lại.');
+      showToast(remembered ? 'Đã đánh dấu thuộc!' : 'Đã đánh dấu cần ôn lại.');
     }
 
-    // Stats
+    // ======== APPLE PENCIL CANVAS (CHỈ PENCIL + CHẶN CUỘN + TOÀN MÀN HÌNH) ========
+    const canvas = document.getElementById('inlinePencilCanvas');
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let pencilOnly = true;
+    let penColor = '#1E1B4B';
+    let tool = 'pen';
+    let strokes = [];
+    let currentStroke = null;
+
+    // Chặn Safari iPad tự cuộn trang khi tì lòng bàn tay lên bảng
+    canvas.addEventListener('touchstart', e => { e.preventDefault(); }, { passive: false });
+    canvas.addEventListener('touchmove', e => { e.preventDefault(); }, { passive: false });
+
+    function togglePencilOnly() {
+      pencilOnly = !pencilOnly;
+      const btn = document.getElementById('btnPencilOnly');
+      if (btn) {
+        btn.textContent = pencilOnly ? 'Chỉ Pencil: BẬT' : 'Chỉ Pencil: TẮT';
+        btn.className = 'btn btn-sm ' + (pencilOnly ? 'btn-soft' : 'btn-outline');
+      }
+      showToast(pencilOnly ? 'Chỉ nhận nét từ Apple Pencil' : 'Đã cho phép vẽ bằng tay/chuột');
+    }
+
+    function toggleFullscreenPencil() {
+      const box = document.getElementById('pencilAnswerBox');
+      const btn = document.getElementById('btnFullscreenPencil');
+      if (!box) return;
+      isPencilFullscreen = !isPencilFullscreen;
+      box.classList.toggle('fullscreen-pencil', isPencilFullscreen);
+      document.body.style.overflow = isPencilFullscreen ? 'hidden' : '';
+      if (btn) {
+        btn.textContent = isPencilFullscreen ? 'Thu nhỏ' : 'Phóng to';
+        btn.className = 'btn btn-sm ' + (isPencilFullscreen ? 'btn-soft' : 'btn-outline');
+      }
+      setTimeout(resizeCanvas, 50);
+    }
+
+    function isAllowedPointer(e) {
+      if (!pencilOnly) return true;
+      return e.pointerType === 'pen';
+    }
+
+    function resizeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width) return;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      redrawCanvas();
+    }
+
+    function setPenColor(color, el) {
+      penColor = color;
+      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+      if (tool === 'eraser') setTool('pen');
+    }
+
+    function setTool(t) {
+      tool = t;
+      ['Pen', 'Highlighter', 'Eraser'].forEach(name => {
+        document.getElementById('tool' + name).className = 'btn btn-sm ' + (name.toLowerCase() === t ? 'btn-soft' : 'btn-outline');
+      });
+    }
+
+    function getPointerPos(e) {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure || 0.5 };
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      if (!isAllowedPointer(e)) return;
+      canvas.setPointerCapture(e.pointerId);
+      drawing = true;
+      currentStroke = {
+        tool, color: penColor,
+        size: parseFloat(document.getElementById('penSize').value),
+        points: [getPointerPos(e)]
+      };
+      strokes.push(currentStroke);
+      redrawCanvas();
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      if (!drawing || !currentStroke || !isAllowedPointer(e)) return;
+      e.preventDefault();
+      currentStroke.points.push(getPointerPos(e));
+      redrawCanvas();
+    });
+
+    canvas.addEventListener('pointerup', e => {
+      if (!isAllowedPointer(e) && !drawing) return;
+      drawing = false;
+      currentStroke = null;
+    });
+
+    canvas.addEventListener('pointercancel', () => {
+      drawing = false;
+      currentStroke = null;
+    });
+
+    function redrawCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      ctx.clearRect(0, 0, rect.width, rect.height);
+      strokes.forEach(s => {
+        if (s.points.length < 2) return;
+        ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        if (s.tool === 'eraser') {
+          ctx.globalCompositeOperation = 'destination-out'; ctx.strokeStyle = 'rgba(0,0,0,1)'; ctx.lineWidth = s.size * 4;
+        } else if (s.tool === 'highlighter') {
+          ctx.globalAlpha = 0.35; ctx.strokeStyle = s.color; ctx.lineWidth = s.size * 5;
+        } else {
+          ctx.globalAlpha = 1; ctx.strokeStyle = s.color;
+          ctx.lineWidth = Math.max(1, s.size * (0.6 + (s.points[s.points.length - 1].p || 0.5)));
+        }
+        ctx.beginPath(); ctx.moveTo(s.points[0].x, s.points[0].y);
+        for (let i = 1; i < s.points.length; i++) ctx.lineTo(s.points[i].x, s.points[i].y);
+        ctx.stroke(); ctx.restore();
+      });
+    }
+
+    function undoStroke() { strokes.pop(); redrawCanvas(); }
+    function clearCanvas() { strokes = []; redrawCanvas(); }
+
+    function downloadAnswerPNG() {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'bai-tra-loi-apple-pencil.png';
+      a.click();
+    }
+
+    function saveAnswerDrawing() {
+      if (!strokes.length) return showToast('Bạn chưa viết nội dung nào trên bảng');
+      const currentCard = studyQueue[currentStudyIndex % Math.max(1, studyQueue.length)];
+      const questionTitle = currentCard ? currentCard.front : 'Câu hỏi tự luận';
+      state.essays.unshift({
+        id: 'a' + Date.now(),
+        prompt: questionTitle,
+        drawingData: canvas.toDataURL('image/png'),
+        date: new Date().toLocaleString('vi-VN')
+      });
+      saveState();
+      renderSavedAnswers();
+      showToast('Đã lưu bài viết tay');
+    }
+
+    function renderSavedAnswers() {
+      const el = document.getElementById('savedAnswersList');
+      if (!state.essays.length) {
+        el.innerHTML = '<div style="font-size:13px;color:var(--muted);">Chưa có bài viết tay nào được lưu.</div>';
+        return;
+      }
+      el.innerHTML = state.essays.slice(0, 6).map(item => `
+        <div style="border-top:1px solid var(--border);padding:10px 0;">
+          <div style="font-weight:700;font-size:13px;">${item.prompt}</div>
+          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">${item.date}</div>
+          ${item.drawingData ? `<img src="${item.drawingData}" style="width:100%;max-height:170px;object-fit:contain;background:#FFFDF9;border:1px solid var(--border);border-radius:10px;" />` : ''}
+        </div>`).join('');
+    }
+
     function renderStats() {
       document.getElementById('statLearned').textContent = state.cards.filter(c => c.learned).length;
       document.getElementById('statEssays').textContent = state.essays.length;
@@ -806,7 +1048,6 @@
       }).join('');
     }
 
-    // Profile
     function saveGoal() {
       const g = parseInt(document.getElementById('dailyGoalInput').value, 10);
       if (g > 0) { state.dailyGoal = g; saveState(); showToast('Đã lưu mục tiêu hàng ngày'); }
@@ -814,9 +1055,7 @@
     function exportData() {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'medaha-backup.json';
-      a.click();
+      a.href = URL.createObjectURL(blob); a.download = 'medaha-backup.json'; a.click();
     }
     function resetAllData() {
       if (confirm('Khôi phục toàn bộ dữ liệu mẫu?')) {
@@ -825,151 +1064,10 @@
       }
     }
 
-    // ======== APPLE PENCIL / HANDWRITING CANVAS ========
-    const canvas = document.getElementById('handwriteCanvas');
-    const ctx = canvas.getContext('2d');
-    let drawing = false;
-    let penColor = '#1E1B4B';
-    let tool = 'pen'; // pen | highlighter | eraser
-    let strokes = [];
-    let currentStroke = null;
-
-    function resizeCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      if (!rect.width) return;
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      redrawCanvas();
-    }
-
-    function setEssayMode(mode) {
-      document.getElementById('tabWritePencil').classList.toggle('active', mode === 'draw');
-      document.getElementById('tabWriteText').classList.toggle('active', mode === 'text');
-      document.getElementById('essayDrawPane').style.display = mode === 'draw' ? 'block' : 'none';
-      document.getElementById('essayTextPane').style.display = mode === 'text' ? 'block' : 'none';
-      if (mode === 'draw') setTimeout(resizeCanvas, 30);
-    }
-
-    function setPenColor(color, el) {
-      penColor = color;
-      document.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
-      el.classList.add('active');
-      if (tool === 'eraser') setTool('pen');
-    }
-
-    function setTool(t) {
-      tool = t;
-      ['Pen', 'Highlighter', 'Eraser'].forEach(name => {
-        const b = document.getElementById('tool' + name);
-        b.className = 'btn btn-sm ' + (name.toLowerCase() === t ? 'btn-soft' : 'btn-outline');
-      });
-    }
-
-    function getPointerPos(e) {
-      const r = canvas.getBoundingClientRect();
-      return { x: e.clientX - r.left, y: e.clientY - r.top, p: e.pressure || 0.5 };
-    }
-
-    canvas.addEventListener('pointerdown', e => {
-      canvas.setPointerCapture(e.pointerId);
-      drawing = true;
-      const pos = getPointerPos(e);
-      const baseSize = parseFloat(document.getElementById('penSize').value);
-      currentStroke = {
-        tool, color: penColor, size: baseSize,
-        points: [pos]
-      };
-      strokes.push(currentStroke);
-      redrawCanvas();
-    });
-
-    canvas.addEventListener('pointermove', e => {
-      if (!drawing || !currentStroke) return;
-      e.preventDefault();
-      currentStroke.points.push(getPointerPos(e));
-      redrawCanvas();
-    });
-
-    canvas.addEventListener('pointerup', () => { drawing = false; currentStroke = null; });
-    canvas.addEventListener('pointercancel', () => { drawing = false; currentStroke = null; });
-
-    function redrawCanvas() {
-      const rect = canvas.getBoundingClientRect();
-      ctx.clearRect(0, 0, rect.width, rect.height);
-      strokes.forEach(s => {
-        if (s.points.length < 2) return;
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        if (s.tool === 'eraser') {
-          ctx.globalCompositeOperation = 'destination-out';
-          ctx.strokeStyle = 'rgba(0,0,0,1)';
-          ctx.lineWidth = s.size * 4;
-        } else if (s.tool === 'highlighter') {
-          ctx.globalAlpha = 0.35;
-          ctx.strokeStyle = s.color;
-          ctx.lineWidth = s.size * 5;
-        } else {
-          ctx.globalAlpha = 1;
-          ctx.strokeStyle = s.color;
-          const avgP = s.points[s.points.length - 1].p || 0.5;
-          ctx.lineWidth = Math.max(1, s.size * (0.6 + avgP));
-        }
-        ctx.beginPath();
-        ctx.moveTo(s.points[0].x, s.points[0].y);
-        for (let i = 1; i < s.points.length; i++) {
-          ctx.lineTo(s.points[i].x, s.points[i].y);
-        }
-        ctx.stroke();
-        ctx.restore();
-      });
-    }
-
-    function undoStroke() { strokes.pop(); redrawCanvas(); }
-    function clearCanvas() { strokes = []; redrawCanvas(); }
-
-    function downloadCanvasPNG() {
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = 'bai-tu-luan-medaha.png';
-      a.click();
-    }
-
-    function saveEssay() {
-      const prompt = document.getElementById('essayPrompt').value.trim() || 'Câu hỏi tự luận';
-      const text = document.getElementById('essayTextInput').value.trim();
-      const drawingData = strokes.length ? canvas.toDataURL('image/png') : null;
-      if (!text && !drawingData) return showToast('Bạn chưa viết hoặc vẽ nội dung bài làm');
-      state.essays.unshift({
-        id: 'e' + Date.now(),
-        prompt, text, drawingData,
-        date: new Date().toLocaleString('vi-VN')
-      });
-      saveState(); renderSavedEssays(); showToast('Đã lưu bài tự luận thành công');
-    }
-
-    function renderSavedEssays() {
-      const el = document.getElementById('savedEssaysList');
-      if (!state.essays.length) {
-        el.innerHTML = '<div style="font-size:13px;color:var(--muted);">Chưa có bài tự luận nào được lưu.</div>';
-        return;
-      }
-      el.innerHTML = state.essays.map(item => `
-        <div style="border-top:1px solid var(--border);padding:10px 0;">
-          <div style="font-weight:700;font-size:14px;">${item.prompt}</div>
-          <div style="font-size:11px;color:var(--muted);margin-bottom:6px;">${item.date}</div>
-          ${item.text ? `<div style="font-size:13px;margin-bottom:6px;">${item.text}</div>` : ''}
-          ${item.drawingData ? `<img src="${item.drawingData}" style="width:100%;max-height:180px;object-fit:contain;background:#FFFDF9;border:1px solid var(--border);border-radius:10px;" />` : ''}
-        </div>`).join('');
-    }
-
-    // Init
     applyTheme();
     renderHome();
     window.addEventListener('resize', () => {
-      if (document.getElementById('view-essay').classList.contains('active')) resizeCanvas();
+      if (document.getElementById('view-study').classList.contains('active')) resizeCanvas();
     });
   </script>
 </body>
